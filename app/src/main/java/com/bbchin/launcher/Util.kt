@@ -1,30 +1,25 @@
-.github/workflows/build.yml
-.gitignore
-settings.gradle.kts
-build.gradle.kts
-gradle.properties
-gradle/wrapper/gradle-wrapper.properties
-app/build.gradle.kts
-app/src/main/AndroidManifest.xml
-app/src/main/java/com/bbchin/launcher/Util.kt
-app/src/main/java/com/bbchin/launcher/Data.kt
-app/src/main/java/com/bbchin/launcher/Hub.kt
-app/src/main/java/com/bbchin/launcher/BBKeyboardView.kt
-app/src/main/java/com/bbchin/launcher/AppLauncher.kt
-app/src/main/java/com/bbchin/launcher/Adapters.kt
-app/src/main/java/com/bbchin/launcher/ChinAccessibilityService.kt
-app/src/main/java/com/bbchin/launcher/MainActivity.kt
-app/src/main/java/com/bbchin/launcher/SpeedKeysActivity.kt
-app/src/main/java/com/bbchin/launcher/SetupActivity.kt
-app/src/main/res/layout/activity_main.xml
-app/src/main/res/layout/item_app.xml
-app/src/main/res/layout/item_result.xml
-app/src/main/res/values/colors.xml
-app/src/main/res/values/strings.xml
-app/src/main/res/values/themes.xml
-app/src/main/res/xml/accessibility_service_config.xml
-app/src/main/res/drawable/bg_card.xml
-app/src/main/res/drawable/bg_search.xml
-app/src/main/res/drawable/bg_badge.xml
-app/src/main/res/drawable/ic_action.xml
-app/src/main/res/drawable/ic_launcher.xml
+package com.bbchin.launcher
+
+import android.content.res.Resources
+import android.util.TypedValue
+import android.view.ViewGroup
+
+val Int.dp: Int
+    get() = TypedValue.applyDimension(
+        TypedValue.COMPLEX_UNIT_DIP,
+        this.toFloat(),
+        Resources.getSystem().displayMetrics
+    ).toInt()
+
+val Float.dp: Float
+    get() = TypedValue.applyDimension(
+        TypedValue.COMPLEX_UNIT_DIP,
+        this,
+        Resources.getSystem().displayMetrics
+    )
+
+var ViewGroup.LayoutParams.marginEnd: Int
+    get() = (this as? ViewGroup.MarginLayoutParams)?.marginEnd ?: 0
+    set(value) {
+        (this as? ViewGroup.MarginLayoutParams)?.marginEnd = value
+    }
