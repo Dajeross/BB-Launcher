@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BB Chin Launcher</string>
+    <string name="search_hint">Search apps, contacts, actions…</string>
+    <string name="a11y_label">BB Chin Keyboard</string>
+    <string name="a11y_description">Shows a BlackBerry-style keyboard locked to the bottom 40% of the screen when other apps are open, and types into the focused text field.</string>
+</resources>
